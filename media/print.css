@@ -1,0 +1,40 @@
+/* Print fixes for sidebar heading alignment */
+@media print {
+  /* 使 sidebar 标题在打印时行为一致 */
+  .sidebar h1,
+  .sidebar h2,
+  .sidebar h3,
+  .sidebar h4,
+  .sidebar h5,
+  .sidebar h6 {
+    display: block;              /* 确保块级布局 */
+    margin-top: 0;               /* 消除差异化的上外边距 */
+    margin-bottom: 0.4em;        /* 明确下外边距 */
+    line-height: 1.2;            /* 固定行高，避免子像素差异 */
+    box-sizing: border-box;
+    -webkit-margin-before: 0;    /* Safari/旧 WebKit 兼容 */
+    -webkit-margin-after: 0.4em;
+    /* 强制在打印模式下不受 transform / transition 影响 */
+    transform: none !important;
+    -webkit-transform: none !important;
+    transition: none !important;
+    -webkit-transition: none !important;
+    /* 确保在 flex 容器内垂直对齐到顶部（如果适用） */
+    align-self: flex-start;
+    vertical-align: top;
+  }
+
+  /* 如果 sidebar 或其父元素使用 flex 布局，打印时使用顶部对齐 */
+  .sidebar,
+  .sidebar .section,
+  .layout--columns,  /* 根据项目命名调整选择器 */
+  .columns {
+    align-items: flex-start !important;
+  }
+
+  /* 彻底重置可能造成问题的动画/变换 */
+  * {
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+}
